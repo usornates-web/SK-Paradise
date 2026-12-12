@@ -125,3 +125,4 @@ URL parameters: `?view=<stop-id>` (e.g. `?view=dining`, `?view=handwash`),
   doorway openings, whose leaves are modelled closed.
 - The GLB export is unoptimized (no meshing/texture compression), hence its
   size — decimate or compress in your tool of choice if needed.
+"# SK-Paradise" 
