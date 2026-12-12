@@ -1,0 +1,11 @@
+node_modules/
+dist/
+qa/
+.summer/
+colab/
+news-agent/
+*.log
+.DS_Store
+*.usdz
+*.glb
+sk-paradise-ipad.zip

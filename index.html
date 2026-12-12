@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#17130f" />
+    <meta name="description" content="Explore SK Paradise restaurant in an interactive 3D interior and exterior walkthrough." />
+    <title>SK Paradise — 3D Walkthrough</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231d1712%22/><text x=%2232%22 y=%2242%22 text-anchor=%22middle%22 font-size=%2232%22 fill=%22%23efb65c%22 font-family=%22serif%22>SK</text></svg>" />
+  </head>
+  <body>
+    <svg class="svg-library" aria-hidden="true">
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m10 22 1-7-3-3 2-5 4 3 4 1M11 15l4 3 1 4M8 12l-3 3"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="3"/><path d="m18 3 2 2-3 1"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></symbol>
+      <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.2c-1 .6-1.5 1.1-1.5 2.3M12 17h.01"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15"/></symbol>
+      <symbol id="i-usdz" viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    </svg>
+
+    <main id="app" aria-label="SK Paradise interactive 3D walkthrough">
+      <div id="scene" aria-label="Interactive three-dimensional restaurant model"></div>
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="fade" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand glass" href="#" id="brand-home" aria-label="Return to exterior view">
+          <span class="brand-mark">SK</span>
+          <span class="brand-copy"><strong>PARADISE</strong><small>INTERACTIVE WALKTHROUGH</small></span>
+        </a>
+        <div class="top-actions glass">
+          <button id="lighting" class="icon-button labeled" type="button" title="Change lighting" aria-label="Change lighting">
+            <svg><use href="#i-sun"/></svg><span>Golden hour</span>
+          </button>
+          <span class="action-divider"></span>
+          <button id="move-objects" class="icon-button" type="button" title="Move objects" aria-label="Toggle move objects mode" aria-pressed="false"><svg><use href="#i-move"/></svg></button>
+          <button id="export-model" class="icon-button" type="button" title="Download 3D model (.glb)" aria-label="Download 3D model as GLB"><svg><use href="#i-download"/></svg></button>
+          <button id="export-usdz" class="icon-button" type="button" title="Download for iPad (.usdz)" aria-label="Download model as USDZ for iPad"><svg><use href="#i-usdz"/></svg></button>
+          <button id="fullscreen" class="icon-button" type="button" title="Fullscreen" aria-label="Enter fullscreen"><svg><use href="#i-fullscreen"/></svg></button>
+          <button id="help" class="icon-button" type="button" title="Controls and project notes" aria-label="Open controls and project notes"><svg><use href="#i-help"/></svg></button>
+        </div>
+      </header>
+
+      <aside class="tour-panel glass" aria-label="Walkthrough destinations">
+        <div class="panel-heading"><div class="panel-heading-text"><span>EXPLORE THE SPACE</span><small>10 DESTINATIONS</small></div><button id="panel-toggle" type="button" aria-label="Collapse destinations panel" aria-expanded="true"><svg><use href="#i-chevron"/></svg></button></div>
+        <nav id="stops">
+          <button class="stop active" data-stop="exterior" type="button"><span class="stop-number">01</span><span><strong>Restaurant Exterior</strong><small>Facade & forecourt</small></span><svg><use href="#i-chevron"/></svg></button>
+          <button class="stop" data-stop="entrance" type="button"><span class="stop-number">02</span><span><strong>Welcome Entrance</strong><small>Step inside</small></span><svg><use href="#i-chevron"/></svg></button>
+          <button class="stop" data-stop="displays" type="button"><span class="stop-number">03</span><span><strong>Bakery</strong><small>Fresh bakes & beverages</small></span><svg><use href="#i-chevron"/></svg></button>
+          <button class="stop" data-stop="coffee" type="button"><span class="stop-number">04</span><span><strong>Tea Stall</strong><small>Freshly prepared</small></span><svg><use href="#i-chevron"/></svg></button>
+          <button class="stop" data-stop="cash" type="button"><span class="stop-number">05</span><span><strong>Cash Counter</strong><small>Reception & ordering</small></span><svg><use href="#i-chevron"/></svg></button>
+          <button class="stop" data-stop="waiting" type="button"><span class="stop-number">06</span><span><strong>Waiting Area</strong><small>Corner sofa seating</small></span><svg><use href="#i-chevron"/></svg></button>
+          <button class="stop" data-stop="store" type="button"><span class="stop-number">07</span><span><strong>Store Room</strong><small>Supplies & stock</small></span><svg><use href="#i-chevron"/></svg></button>
+          <button class="stop" data-stop="handwash" type="button"><span class="stop-number">08</span><span><strong>Hand Wash Area</strong><small>Basins & mirror</small></span><svg><use href="#i-chevron"/></svg></button>
+          <button class="stop" data-stop="dining" type="button"><span class="stop-number">09</span><span><strong>Dining Area</strong><small>Comfort & warm details</small></span><svg><use href="#i-chevron"/></svg></button>
+          <button class="stop" data-stop="kitchen" type="button"><span class="stop-number">10</span><span><strong>Kitchen</strong><small>Ranges & prep</small></span><svg><use href="#i-chevron"/></svg></button>
+        </nav>
+        <div class="model-note"><span class="status-dot"></span>REFERENCE-BASED CONCEPT MODEL</div>
+      </aside>
+
+      <section class="view-caption" aria-live="polite">
+        <span id="view-index">01 / 06</span>
+        <div><h1 id="view-title">A warm welcome awaits.</h1><p id="view-subtitle">Explore the facade, then step into Paradise.</p></div>
+      </section>
+
+      <aside id="minimap-wrap" class="minimap glass" aria-label="Floor plan">
+        <div class="minimap-title"><span><svg><use href="#i-map"/></svg>YOU ARE HERE</span><button id="minimap-toggle" aria-label="Collapse floor plan" type="button">−</button></div>
+        <svg id="minimap" viewBox="0 0 220 160" role="img" aria-label="Restaurant floor plan with current camera position"></svg>
+        <div class="minimap-legend"><span>FRONT ENTRANCE</span><span>N ↑</span></div>
+      </aside>
+
+      <div class="control-dock glass" role="group" aria-label="Navigation mode">
+        <button id="guided-tour" type="button"><svg><use href="#i-play"/></svg><span>Guided tour</span></button>
+        <span class="dock-divider"></span>
+        <button id="walk-mode" type="button"><svg><use href="#i-walk"/></svg><span>Walk inside</span></button>
+        <span class="dock-divider"></span>
+        <button id="reset-view" class="dock-icon" type="button" title="Reset to exterior" aria-label="Reset to exterior"><svg><use href="#i-reset"/></svg></button>
+      </div>
+
+      <div id="walk-hint" class="walk-hint glass" hidden><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span>to move</span><i></i><span>Drag to look</span><i></i><span>Esc to release</span></div>
+
+      <div id="joystick" class="joystick" aria-label="Touch movement control" hidden><div class="joystick-ring"><div id="joystick-knob"></div></div><span>MOVE</span></div>
+      <div id="touch-look" hidden>DRAG TO LOOK</div>
+
+      <div id="selection-chip" class="glass" hidden></div>
+
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <div id="loader" role="status" aria-live="polite">
+        <div class="loader-brand"><span>SK</span><strong>PARADISE</strong></div>
+        <div class="loader-line"><i></i></div>
+        <p>Preparing your walkthrough</p>
+      </div>
+
+      <dialog id="help-dialog">
+        <form method="dialog" class="dialog-card">
+          <button class="dialog-close icon-button" value="close" aria-label="Close help"><svg><use href="#i-close"/></svg></button>
+          <span class="eyebrow">YOUR VISIT</span>
+          <h2>Explore SK Paradise</h2>
+          <p class="dialog-intro">A reference-based 3D concept connecting the restaurant’s exterior, service counters, and dining room.</p>
+          <div class="help-grid">
+            <div><span class="help-icon"><svg><use href="#i-orbit"/></svg></span><strong>Look around</strong><p>Outside, drag to orbit and scroll to zoom. Inside, drag to turn your view.</p></div>
+            <div><span class="help-icon"><svg><use href="#i-walk"/></svg></span><strong>Walk freely</strong><p>Choose Walk inside, then use WASD or arrow keys. On touch screens, use the left joystick and drag the scene to look.</p></div>
+            <div><span class="help-icon"><svg><use href="#i-play"/></svg></span><strong>Take the tour</strong><p>Guided tour follows a safe route from the forecourt through the entrance and dining areas. Any destination can interrupt it.</p></div>
+            <div><span class="help-icon"><svg><use href="#i-download"/></svg></span><strong>Keep the model</strong><p>The download button exports the visible architecture and furnishings as a binary GLB for compatible 3D tools.</p></div>
+          </div>
+          <div class="accuracy-note"><strong>Concept, not a measured survey</strong><p>The supplied photographs establish the visible design. Dimensions, the rear and side elevations, service areas, and some furnishings are inferred to create a coherent walkable space.</p></div>
+          <button class="primary-button" value="close">Start exploring</button>
+        </form>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
